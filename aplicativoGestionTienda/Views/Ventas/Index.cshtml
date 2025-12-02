@@ -1,0 +1,66 @@
+﻿@model IEnumerable<aplicativoGestionTienda.Models.Venta>
+
+@{
+    ViewData["Title"] = "Ventas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Ventas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nueva Venta</a>
+</p>
+
+<form asp-controller="Ventas" asp-action="Index" method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <input type="text" name="buscar" class="form-control" placeholder="Buscar por cliente" value="@ViewData["BuscarActual"]" />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="fechaInicio" class="form-control" placeholder="Fecha inicio" value="@ViewData["FechaInicio"]" />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="fechaFin" class="form-control" placeholder="Fecha fin" value="@ViewData["FechaFin"]" />
+        </div>
+        <div class="col-md-3">
+            <input type="submit" value="Buscar" class="btn btn-dark" />
+            <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaVenta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Total)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaVenta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cliente.NombreCompleto)
+            </td>
+            <td>
+                $@Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.VentaId" class="btn btn-sm btn-info">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.VentaId" class="btn btn-sm btn-danger" onclick="return confirm('¿Está seguro que desea eliminar esta venta? Se restaurará el stock de los productos.');">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
